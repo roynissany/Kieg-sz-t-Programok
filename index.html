@@ -304,6 +304,142 @@
     margin-top: 5px;
     line-height: 1.45;
   }
+  /* Experience cards (13 Dec 2026): the driving and off-road programmes of experience.balatonpark.com */
+  .xp-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.4rem;
+    margin-top: 2rem;
+  }
+  .content:has(.xp-grid) { padding-top: 9vh; padding-bottom: 9vh; }
+  .xp-grid.three { grid-template-columns: repeat(3, 1fr); max-width: 1040px; }
+  .xp-card {
+    display: flex;
+    flex-direction: column;
+    background: rgba(10, 20, 34, 0.78);
+    border: 1px solid var(--border);
+  }
+  .xp-shot {
+    position: relative;
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: zoom-in;
+  }
+  .xp-shot img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform .9s cubic-bezier(.22,.61,.36,1);
+  }
+  .xp-card:hover .xp-shot img, .xp-shot:focus-visible img { transform: scale(1.06); }
+  .xp-shot:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
+  .xp-tag {
+    position: absolute;
+    left: 0; bottom: 0;
+    background: var(--red);
+    color: #fff;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    padding: 5px 10px 4px;
+  }
+  .xp-in { flex: 1; padding: 1rem 1.1rem 1.15rem; border-left: 2px solid var(--red); }
+  .xp-in .name {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: clamp(16px, 1.5vw, 21px);
+    font-weight: 700;
+    color: var(--ink);
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    line-height: 1.1;
+  }
+  .xp-in .cap {
+    font-size: clamp(12px, 0.9vw, 13px);
+    color: var(--muted);
+    margin-top: 6px;
+    line-height: 1.5;
+  }
+  .xp-meta { list-style: none; display: flex; flex-wrap: wrap; gap: 5px; margin: .85rem 0 0; padding: 0; }
+  .xp-meta li {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 10.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    color: var(--muted);
+    border: 1px solid var(--border);
+    padding: 3px 7px 2px;
+    white-space: nowrap;
+  }
+  /* a picture opened large */
+  .xp-view {
+    position: fixed; inset: 0; z-index: 200;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    background: rgba(6, 12, 22, 0.94);
+    opacity: 0; visibility: hidden;
+    transition: opacity .3s, visibility .3s;
+  }
+  .xp-view.open { opacity: 1; visibility: visible; }
+  .xp-view img { max-width: 88vw; max-height: 76vh; display: block; box-shadow: 0 30px 80px rgba(0,0,0,.6); }
+  .xp-view-cap {
+    margin-top: 1.1rem;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 15px; font-weight: 700;
+    text-transform: uppercase; letter-spacing: 0.2em;
+    color: var(--ink);
+  }
+  .xp-view button {
+    position: absolute;
+    width: 52px; height: 52px;
+    border: 1px solid var(--border); border-radius: 50%;
+    background: rgba(10, 20, 34, 0.6);
+    cursor: pointer;
+    transition: background .25s, border-color .25s;
+  }
+  .xp-view button:hover { background: var(--red); border-color: var(--red); }
+  .xp-view button::before, .xp-view button::after {
+    content: ''; position: absolute; left: 50%; top: 50%;
+    width: 16px; height: 2px; background: #fff;
+  }
+  .xp-close { top: 22px; right: 22px; }
+  .xp-close::before { transform: translate(-50%, -50%) rotate(45deg); }
+  .xp-close::after { transform: translate(-50%, -50%) rotate(-45deg); }
+  .xp-prev { left: 22px; top: 50%; margin-top: -26px; }
+  .xp-next { right: 22px; top: 50%; margin-top: -26px; }
+  .xp-prev::before, .xp-next::before { width: 11px; transform-origin: left center; }
+  .xp-prev::after, .xp-next::after { width: 11px; transform-origin: left center; }
+  .xp-prev::before { transform: translate(-6px, -1px) rotate(45deg); }
+  .xp-prev::after { transform: translate(-6px, -1px) rotate(-45deg); }
+  .xp-next::before { transform: translate(6px, -1px) rotate(135deg); }
+  .xp-next::after { transform: translate(6px, -1px) rotate(-135deg); }
+  @media (max-width: 1100px) {
+    .xp-grid { grid-template-columns: repeat(2, 1fr); }
+    .xp-grid.three { grid-template-columns: repeat(3, 1fr); }
+  }
+  @media (max-width: 760px) {
+    /* on a phone the cards are a row to swipe */
+    .xp-grid, .xp-grid.three {
+      display: flex;
+      gap: 12px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      margin: 2rem -6vw 0;
+      padding: 0 6vw 6px;
+      max-width: none;
+      scrollbar-width: none;
+    }
+    .xp-grid::-webkit-scrollbar { display: none; }
+    .xp-card { flex: 0 0 76vw; scroll-snap-align: center; }
+    .xp-view button { width: 44px; height: 44px; }
+    .xp-prev { left: 8px; margin-top: -22px; }
+    .xp-next { right: 8px; margin-top: -22px; }
+    .xp-view img { max-width: 100vw; }
+  }
   .note {
     margin-top: 2rem;
     font-size: clamp(13px, 1vw, 15px);
@@ -515,6 +651,50 @@
     </div>
   </section>
 
+  <!-- 4b. ÉLMÉNYPROGRAMOK A PÁLYÁN (13 Dec 2026): the driving programmes of experience.balatonpark.com, with its pictures -->
+  <section class="section dark">
+    <div class="bg" style="background-image:url('tribunes.jpg')"></div>
+    <div class="content">
+      <div class="eyebrow reveal">Élményprogramok</div>
+      <h2 class="reveal d1">VEZETÉSTECHNIKA<br>ÉS ÉLMÉNYAUTÓZÁS.</h2>
+      <p class="lead reveal d2">Vezetéstechnikai képzések kis létszámú csoportokban, profi instruktorokkal - és élményautózás profi pilóta mellett.</p>
+      <div class="xp-grid reveal d3">
+        <div class="xp-card">
+          <button type="button" class="xp-shot"><img src="xp-driving-advanced.jpg" alt="Driving Advanced" loading="lazy"><span class="xp-tag">Vezetéstechnika</span></button>
+          <div class="xp-in">
+            <div class="name">Driving Advanced</div>
+            <div class="cap">Kis létszámú, intenzív vezetéstechnikai program saját autóval, profi instruktorokkal, lezárt aszfaltfelületen.</div>
+            <ul class="xp-meta"><li>4 óra</li><li>Saját autó</li><li>Max 5 fő</li><li>Profi instruktor</li></ul>
+          </div>
+        </div>
+        <div class="xp-card">
+          <button type="button" class="xp-shot"><img src="xp-driving-fun.jpg" alt="Driving Fun" loading="lazy"><span class="xp-tag">Vezetéstechnika</span></button>
+          <div class="xp-in">
+            <div class="name">Driving Fun</div>
+            <div class="cap">Járműkezelési feladatok, majd felvizezett aszfalton a drift és a kontrollált megcsúszás alapjai.</div>
+            <ul class="xp-meta"><li>4 óra</li><li>Drift alapok</li><li>Saját autó</li><li>Nedves aszfalt</li><li>Max 5 fő</li><li>Profi instruktor</li></ul>
+          </div>
+        </div>
+        <div class="xp-card">
+          <button type="button" class="xp-shot"><img src="xp-driving-premium.jpg" alt="Driving Premium" loading="lazy"><span class="xp-tag">Vezetéstechnika</span></button>
+          <div class="xp-in">
+            <div class="name">Driving Premium</div>
+            <div class="cap">Sportos, dinamikus vezetéstechnikai gyakorlatok, utána irány a Balaton Park Circuit versenypályája.</div>
+            <ul class="xp-meta"><li>4 óra</li><li>A versenypályán</li><li>Saját autó</li><li>Ebéd</li><li>Max 5 fő</li><li>Profi instruktor</li></ul>
+          </div>
+        </div>
+        <div class="xp-card">
+          <button type="button" class="xp-shot"><img src="xp-hot-laps.jpg" alt="Élményautózás" loading="lazy"><span class="xp-tag">A pályán</span></button>
+          <div class="xp-in">
+            <div class="name">Élményautózás</div>
+            <div class="cap">Két kör versenytempóban egy profi pilóta mellett, sportautóban.</div>
+            <ul class="xp-meta"><li>2 kör</li><li data-no-i18n>Mazda MX5 · BMW M2 · Porsche GT3</li></ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- 5. PADDOCK PROGRAMOK (5–9) -->
   <section class="section dark">
     <div class="bg" style="background-image:url('pit-garages.jpg')"></div>
@@ -607,6 +787,33 @@
       <p class="lead reveal d2">Kiépített off-road pályánkon vendégeink nehéz körülmények között tesztelhetik vezetési tudásukat — az általunk biztosított terepjárókkal vagy saját 4×4-es autókkal.</p>
       <p class="reveal d3" style="margin-top:1.5rem;"><strong>Crazy Car kiegészítő:</strong> Bolondos autók az off-road pálya területén — egyszerűnek tűnő feladatok, amik becsapósak lehetnek. A nevetés garantált.</p>
       <p class="note reveal d4">60 perc alatt, 2 db 4×4 autóval és 1 db Crazy Car-ral: 8–16 vendég</p>
+      <!-- 13 Dec 2026: the off-road programmes of experience.balatonpark.com, as a gallery -->
+      <div class="xp-grid three reveal d4">
+        <div class="xp-card">
+          <button type="button" class="xp-shot"><img src="xp-offroad-advanced.jpg" alt="Off-Road Advanced" loading="lazy"><span class="xp-tag">Off-road</span></button>
+          <div class="xp-in">
+            <div class="name">Off-Road Advanced</div>
+            <div class="cap">Saját autóval a változatos off-road pályán, instruktorral - itt a technika és a jó nyomvonal számít, nem a sebesség.</div>
+            <ul class="xp-meta"><li>4 óra</li><li>Saját autó</li><li>Off-road pálya</li><li>Max 5 fő</li><li>Profi instruktor</li></ul>
+          </div>
+        </div>
+        <div class="xp-card">
+          <button type="button" class="xp-shot"><img src="xp-offroad-fun.jpg" alt="Off-Road Fun" loading="lazy"><span class="xp-tag">Off-road</span></button>
+          <div class="xp-in">
+            <div class="name">Off-Road Fun</div>
+            <div class="cap">Először saját autóval, instruktorral, majd utasként egy vérbeli off-road autóban, profi pilóta mellett.</div>
+            <ul class="xp-meta"><li>4 óra</li><li>Off-road taxi</li><li>Saját autó</li><li>Max 5 fő</li><li>Profi instruktor</li></ul>
+          </div>
+        </div>
+        <div class="xp-card">
+          <button type="button" class="xp-shot"><img src="xp-suv-experience.jpg" alt="SUV Experience" loading="lazy"><span class="xp-tag">Off-road</span></button>
+          <div class="xp-in">
+            <div class="name">SUV Experience</div>
+            <div class="cap">Vezetéstechnikai feladatok aszfalton, majd folytatás az off-road pályán - saját SUV-val, profi instruktorral.</div>
+            <ul class="xp-meta"><li>4 óra</li><li>Saját SUV</li><li>Aszfalt + off-road</li><li>Max 5 fő</li><li>Profi instruktor</li></ul>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -722,8 +929,57 @@
   document.querySelectorAll('.reveal, .visual').forEach(el => io.observe(el));
 </script>
 
+<!-- 13 Dec 2026: a card's picture opened large -->
+<div class="xp-view" id="xpView" role="dialog" aria-modal="true" aria-hidden="true">
+  <button type="button" class="xp-close" aria-label="Bezárás"></button>
+  <button type="button" class="xp-prev" aria-label="Előző"></button>
+  <button type="button" class="xp-next" aria-label="Következő"></button>
+  <img alt="">
+  <div class="xp-view-cap"></div>
+</div>
+<script>
+(function () {
+  var view = document.getElementById('xpView');
+  if (!view) return;
+  var big = view.querySelector('img'), cap = view.querySelector('.xp-view-cap');
+  var set = [], at = 0, back = null;
+  function show(i) {
+    at = (i + set.length) % set.length;
+    var card = set[at];
+    big.src = card.querySelector('img').getAttribute('src');
+    big.alt = cap.textContent = card.querySelector('.name').textContent;
+  }
+  function close() {
+    view.classList.remove('open');
+    view.setAttribute('aria-hidden', 'true');
+    if (back) back.focus();
+  }
+  document.addEventListener('click', function (e) {
+    var shot = e.target.closest ? e.target.closest('.xp-shot') : null;
+    if (!shot) return;
+    set = Array.prototype.slice.call(shot.closest('.xp-grid').querySelectorAll('.xp-card'));
+    back = shot;
+    show(set.indexOf(shot.closest('.xp-card')));
+    view.classList.add('open');
+    view.setAttribute('aria-hidden', 'false');
+    view.querySelector('.xp-close').focus();
+  });
+  view.addEventListener('click', function (e) {
+    if (e.target.closest('.xp-prev')) return show(at - 1);
+    if (e.target.closest('.xp-next')) return show(at + 1);
+    if (e.target !== big) close();
+  });
+  document.addEventListener('keydown', function (e) {
+    if (!view.classList.contains('open')) return;
+    if (e.key === 'Escape') close();
+    if (e.key === 'ArrowLeft') show(at - 1);
+    if (e.key === 'ArrowRight') show(at + 1);
+  });
+})();
+</script>
+
 <!-- English: the table (en.js) and the flag switch (lang.js), added 13 Dec 2026 -->
-<script src="en.js?v=20261213"></script>
+<script src="en.js?v=20261213b"></script>
 <script src="lang.js?v=20261213"></script>
 </body>
 </html>
