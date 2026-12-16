@@ -106,6 +106,11 @@
     });
     document.title = (hu && lookup(meta.title)) || meta.title;
     if (meta.desc) meta.desc.setAttribute('content', (hu && lookup(meta.descEn)) || meta.descEn);
+    // links that go elsewhere in English (Roy, 16 Dec 2026: the English page's buttons mail info@)
+    document.querySelectorAll('[data-href-en]').forEach(function (el) {
+      if (!el.hasAttribute('data-href-hu')) el.setAttribute('data-href-hu', el.getAttribute('href'));
+      el.setAttribute('href', el.getAttribute(lang === 'en' ? 'data-href-en' : 'data-href-hu'));
+    });
     document.documentElement.lang = lang;
     document.documentElement.setAttribute('data-lang', lang);
   }
