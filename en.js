@@ -8,7 +8,7 @@ window.BPC_EN = {
 "KIEGÉSZÍTŐ": "GUEST",
 "PROGRAMOK.": "ACTIVITIES.",
 "16 egyedi élményprogram - a versenypályától a boxutcán és a paddockon át egészen a levegőig.": "16 one-of-a-kind programmes: from the racetrack through the pit lane and the paddock all the way up into the air.",
-"Görgessen tovább": "Scroll",
+"Görgessen tovább a programokhoz": "Scroll for the programmes",
 "Élmény minden formában": "Experience in every form",
 "PÁLYA. PADDOCK.<br>BOX. <span class=\"red\">LEVEGŐ.</span>": "TRACK. PADDOCK.<br>GARAGES. <span class=\"red\">AIR.</span>",
 "Több mint 4 km-es aszfaltcsíkkal, paddock területtel, boxgarázsokkal és off-road pályával vár a Balaton Park Circuit - 16 program, amelyek együtt felejthetetlen élményt alkotnak a magyar MotoGP futam helyszínén.": "More than 4 km of asphalt, the paddock, the pit garages and an off-road course are waiting at Balaton Park Circuit: 16 programmes that together make an unforgettable day at the home of the Hungarian MotoGP round.",
